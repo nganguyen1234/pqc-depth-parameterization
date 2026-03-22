@@ -4,8 +4,6 @@ This folder is a release-oriented code package for:
 
 **Learning Depth-Structured Parameterizations for Efficient Optimization of Deep Quantum Circuits**
 
-The notebook and modules are reorganized from `evaluation/final_3qubit_depth8.ipynb` into reusable components.
-
 ## What is included
 
 ### Core model and circuit code
@@ -39,7 +37,7 @@ The notebook and modules are reorganized from `evaluation/final_3qubit_depth8.ip
     - `W[:, 1] <- eps * theta_shallow`
     - `U <- 0`
 
-### Evaluation pipeline (reorganized from depth8 notebook)
+### Evaluation pipeline
 
 - `src/depth_structured_pqc/config.py`
   - Function benchmark configs
@@ -58,15 +56,11 @@ The notebook and modules are reorganized from `evaluation/final_3qubit_depth8.ip
   - Optional gradient-norm tracking callback
 
 - `notebooks/evaluation_generator.ipynb`
-  - Clean driver notebook (no large in-cell implementation blocks)
   - Calls the above modules
   - Supports:
     - depth sweep
     - ansatz sweep
     - CSV export
-- `run_benchmark.py`
-  - CLI entry point for non-notebook execution
-  - Reproduces depth/ansatz sweeps and writes CSV outputs
 
 ## Folder layout
 
@@ -106,26 +100,8 @@ Main packages:
 - `joblib`
 - `jupyter`
 
-## Data requirement
 
-The notebook expects benchmark files at:
 
-```text
-<learning_capability_root>/functions/*.pickle
-```
-
-This matches the original project format used by `final_3qubit_depth8.ipynb`.
-
-For standalone release use, a `functions/` folder is included in this release directory.
-If your local copy does not include `.pickle` files (only `overview.txt`), place the
-original benchmark `.pickle` files into:
-
-```text
-paper_release_depth_structured/functions/
-```
-
-You can still run the pipeline without pickle files using synthetic data via CLI:
-`python run_benchmark.py --synthetic`.
 
 ## How to run
 
